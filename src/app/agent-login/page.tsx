@@ -10,8 +10,6 @@ interface ShopOption {
   name: string
   city: string | null
   branchCode: string | null
-  agentUsername: string | null
-  agentPassword: string | null
 }
 
 const STORAGE_KEY = 'agent_username'
@@ -49,13 +47,7 @@ function AgentLoginForm() {
         const data = await res.json() as ShopOption[]
         setShops(data)
         const first = data[0]
-        if (first) {
-          setShopId((prev) => prev || first.id)
-          // Always use the shop's agent credentials — stale localStorage values
-          // from a previous session would otherwise block the correct pre-fill.
-          if (first.agentUsername) setUsername(first.agentUsername)
-          if (first.agentPassword) setPassword(first.agentPassword)
-        }
+        if (first) setShopId((prev) => prev || first.id)
       })
       .catch(() => setError('Could not load shops — server may be unavailable. Please check your connection and refresh.'))
   }, [])
@@ -135,15 +127,10 @@ function AgentLoginForm() {
             id="agent-login-shop"
             value={shopId}
             onChange={(e) => {
-              const id   = e.target.value
-              const shop = shops.find((s) => s.id === id)
-              setShopId(id)
-              // Always overwrite both fields when shop changes.
-              // If the shop has no stored credentials we clear the fields so the
-              // user is forced to enter their own — this prevents the old shop's
-              // password silently staying in the field and causing a wrong-shop login.
-              setUsername(shop?.agentUsername ?? '')
-              setPassword(shop?.agentPassword ?? '')
+              setShopId(e.target.value)
+              // Each shop has its own account, so don't carry the old shop's over.
+              setUsername('')
+              setPassword('')
               setError(null)
             }}
             style={{ borderColor: 'var(--login-field-border)' }}

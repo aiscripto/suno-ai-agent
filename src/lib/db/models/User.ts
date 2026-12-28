@@ -8,7 +8,6 @@ export interface IUser {
   tenantId?: string
   shopId?: string
   active: boolean
-  demoPassword?: string
   createdAt: Date
 }
 
@@ -21,7 +20,6 @@ const UserSchema = new Schema<IUser>(
     tenantId:     String,
     shopId:       { type: String, ref: 'Shop' },
     active:       { type: Boolean, default: true },
-    demoPassword: String,
   },
   { timestamps: { createdAt: 'createdAt', updatedAt: false } },
 )

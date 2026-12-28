@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { connectDB, Lead } from '@/lib/db/client'
+import { connectDB, Lead, Review } from '@/lib/db/client'
+import { canAccessShop, getDashboardSession, unauthorized } from '@/lib/auth/dashboard-access'
 
 export const dynamic = 'force-dynamic'
 
@@ -7,6 +8,9 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await getDashboardSession(req)
+  if (!session) return unauthorized()
+
   const { id } = await params
   let name: string | undefined
   let phone: string | undefined
@@ -23,6 +27,9 @@ export async function PATCH(
 
   try {
     await connectDB()
+    const lead = await Lead.findById(id).select('reviewId').lean()
+    const review = lead && await Review.findById(lead.reviewId).select('shopId').lean()
+    if (!review || !canAccessShop(session, review.shopId)) throw new Error('not found')
     const updated = await Lead.findByIdAndUpdate(
       id,
       { $set: { name, phone, email } },
