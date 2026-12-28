@@ -144,8 +144,8 @@
     },
     {
       "id": "cta2",
-      "text": "Book your free consultation with AI Scripto. It takes just fifteen minutes.",
-      "say": "Book your free consultation, with A.I. Scripto. It takes just, fifteen minutes."
+      "text": "Book your free consultation with AI Scripto. Fifteen minutes is all it takes.",
+      "say": "Book your free consultation, with A.I. Scripto. Fifteen minutes is all it takes."
     }
   ],
   "conversation": {

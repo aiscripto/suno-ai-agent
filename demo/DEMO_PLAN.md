@@ -105,7 +105,7 @@ Total length: **2 minutes 5 seconds**. "Click path" is what `record/record.mjs` 
 ### Scene 10: Book your free consultation (1:53 to 2:05, 11.5 seconds)
 
 - **On screen:** AI Scripto logo, the question, the booking button and the web address.
-- **Voiceover:** "So, what would your customers tell you? Book your free consultation with AI Scripto. It takes just fifteen minutes."
+- **Voiceover:** "So, what would your customers tell you? Book your free consultation with AI Scripto. Fifteen minutes is all it takes."
 
 **How it persuades.** The hook opens a question (why did they leave?) before naming any product.
 The problem scene shows the cost: a public one-star review. One customer, Michael, carries the story from
@@ -152,7 +152,7 @@ The app does not answer phone calls, so the video does not say it does.
 
 **Call to action:** Book a free 15-minute consultation
 
-**Spoken:** "So, what would your customers tell you? Book your free consultation with AI Scripto. It takes just fifteen minutes."
+**Spoken:** "So, what would your customers tell you? Book your free consultation with AI Scripto. Fifteen minutes is all it takes."
 
 ### Cold email
 

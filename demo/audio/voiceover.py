@@ -9,6 +9,7 @@ import difflib
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -103,6 +104,16 @@ def speak(line_id: str, role: str, text: str, say: str | None = None) -> dict:
     return {"id": line_id, "role": role, "text": text, "duration": round(len(audio) / RATE, 3), "words": words}
 
 
+def redo(ids: list[str]) -> None:
+    """Speak only the named narration lines again and keep everything else."""
+    path = OUT / "manifest.json"
+    manifest = json.loads(path.read_text())
+    script = {n["id"]: n for n in config["narration"]}
+    fresh = {i: speak(i, "narrator", script[i]["text"], script[i].get("say")) for i in ids}
+    manifest["lines"] = [fresh.get(line["id"], line) for line in manifest["lines"]]
+    path.write_text(json.dumps(manifest, indent=1))
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     lines = [speak(n["id"], "narrator", n["text"], n.get("say")) for n in config["narration"]]
@@ -125,4 +136,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    redo(sys.argv[1:]) if sys.argv[1:] else main()
