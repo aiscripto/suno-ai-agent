@@ -10,6 +10,20 @@ export const C = {
   red: '#FF4D5E', amber: '#FFB84A', green: '#2BD98F',
 }
 
+/**
+ * How the vertical layout sits in the frame. 4:5 and stories reuse it, scaled:
+ * `top` is where the layout starts, in frame pixels, so it clears the app's own buttons.
+ */
+export type Stage = { scale: number; top: number }
+export const StageContext = createContext<Stage>({ scale: 1, top: 0 })
+/** Style for full-bleed layers, which must also fill the space above the layout. */
+export const useFill = () => {
+  const { scale, top } = useContext(StageContext)
+  const above = Math.max(0, top) / scale
+  // Two extra pixels each side hide the seam that scaling can leave at the edge.
+  return { top: -above - 2, left: -2, width: 'calc(100% + 4px)', height: `calc(100% + ${above + 4}px)` }
+}
+
 export const TimelineContext = createContext<Timeline>(null as unknown as Timeline)
 export const useTimeline = () => useContext(TimelineContext)
 export const useWide = () => useTimeline().format === 'wide'

@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'remotion'
 import { Footage } from './Footage'
 import { Browser, Bubble, Card, Mail, Mic, NoForm, Phone, Star } from './Icons'
-import { C, FONT, FPS, lineAt, pop, ramp, useTimeline, useWide } from './theme'
+import { C, FONT, FPS, lineAt, pop, ramp, useFill, useTimeline, useWide } from './theme'
 import type { Scene } from './types'
 
 const glass: CSSProperties = { background: 'rgba(16,28,68,0.82)', border: `1.5px solid ${C.line}`, borderRadius: 28, boxShadow: '0 30px 80px rgba(0,0,0,0.45)' }
@@ -10,8 +10,9 @@ const glass: CSSProperties = { background: 'rgba(16,28,68,0.82)', border: `1.5px
 /** Slow drifting light behind every dark scene. */
 export const Backdrop = ({ tint = C.blue }: { tint?: string }) => {
   const t = useCurrentFrame() / FPS
+  const fill = useFill()
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(60% 70% at ${50 + 18 * Math.sin(t * 0.35)}% ${38 + 10 * Math.cos(t * 0.3)}%, ${tint}66, transparent 70%), linear-gradient(160deg, ${C.navy}, ${C.ink} 70%)` }}>
+    <AbsoluteFill style={{ ...fill, background: `radial-gradient(60% 70% at ${50 + 18 * Math.sin(t * 0.35)}% ${38 + 10 * Math.cos(t * 0.3)}%, ${tint}66, transparent 70%), linear-gradient(160deg, ${C.navy}, ${C.ink} 70%)` }}>
       <AbsoluteFill style={{
         backgroundImage: `linear-gradient(${C.line} 1px, transparent 1px), linear-gradient(90deg, ${C.line} 1px, transparent 1px)`,
         backgroundSize: '80px 80px', backgroundPosition: `0 ${(t * 14) % 80}px`, opacity: 0.35,
@@ -357,6 +358,7 @@ export const Cta = ({ scene }: { scene: Scene }) => {
   const frame = useCurrentFrame()
   const wide = useWide()
   const { cta } = useTimeline()
+  const fill = useFill()
   const offer = lineAt(scene, 'cta2')
   const said = offer + scene.voices.find((v) => v.id === 'cta2')!.duration
   const button = pop(frame, offer, 12, 150)
@@ -367,7 +369,8 @@ export const Cta = ({ scene }: { scene: Scene }) => {
   const ring = Math.max(0, Math.min(1, (t - press) / 0.7))
   const glow = 0.5 + 0.5 * Math.sin(t * 5)
   return (
-    <AbsoluteFill style={{ background: 'radial-gradient(80% 90% at 50% 0%, #FFFFFF, #E3EBFF 78%, #CFDCFF)', fontFamily: FONT }}>
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      <AbsoluteFill style={{ ...fill, background: 'radial-gradient(80% 90% at 50% 0%, #FFFFFF, #E3EBFF 78%, #CFDCFF)' }} />
       <Center style={{ flexDirection: 'column', color: C.ink, gap: wide ? 44 : 64 }}>
         <Img src={staticFile('brand/aiscripto-logo.png')} style={{ height: wide ? 170 : 210, transform: `scale(${pop(frame, 0.1, 14)})` }} />
         <div style={{ maxWidth: wide ? 1500 : 960 }}><Headline text={cta.headline} at={lineAt(scene, 'cta1')} size={wide ? 112 : 108} color={C.ink} /></div>

@@ -1,5 +1,5 @@
 // Turns the voice durations and the recorded clips into one timeline per
-// format: scene times, every spoken line, word-timed captions, sound cues.
+// format (wide, vertical, and a short story cut of the vertical one): scene times, every spoken line, word-timed captions, sound cues.
 // Writes video/src/generated/<format>.json, output/timeline-<format>.json,
 // subtitles (.srt) and the scene list used for YouTube chapters.
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -14,7 +14,7 @@ const lines  = Object.fromEntries([...voice.lines, ...voice.sentences].map((l) =
 const BEAT   = 0.5   // 120 bpm; every cut lands on a beat
 const snap   = (s) => Math.ceil(s / BEAT - 1e-6) * BEAT
 
-function build(format) {
+function build(format, story = false) {
   const scenes = []
   let now = 0
   const add = (id, title, duration, voices, extra = {}) => {
@@ -28,10 +28,15 @@ function build(format) {
     add(id, title, snap(t + tail), voices, extra)
   }
   const clipOf = (name) => read(`output/clips/${format}/${name}.json`)
-  const filmed = (id, title, name) => {
+  /** `from`/`to` name spoken lines: the scene opens on the first and ends after the last. */
+  const filmed = (id, title, name, { from, to } = {}) => {
     const clip = clipOf(name)
-    const lead = 0.2   // let the transition clear before the action
-    const voices = clip.events.filter((e) => e.type === 'voice').map((e) => ({ id: e.id, at: e.t + lead }))
+    const spokenAt = (line) => clip.events.find((e) => e.type === 'voice' && e.id === line).t
+    // Let the transition clear before the action; a cut also shows the tap before the first line.
+    const lead = from ? 0.9 - spokenAt(from) : 0.2
+    const last = to ? spokenAt(to) : Infinity
+    const voices = clip.events.filter((e) => e.type === 'voice' && e.t + lead >= 0 && e.t <= last).map((e) => ({ id: e.id, at: e.t + lead }))
+    if (to) return add(id, title, snap(last + lead + lines[to].duration + 0.5), voices, { clip: name, lead })
     // Long silence before a narrator line (the app was saving): speak sooner, end sooner.
     let end = clip.duration + lead
     voices.forEach((v, i) => {
@@ -42,27 +47,31 @@ function build(format) {
     add(id, title, snap(end), voices, { clip: name, lead })
   }
 
-  spoken('hook', 'The customer you never hear from', [['hook1', 0.3], ['hook2', 0.55], ['hook3', 0.3], ['hook4', 0.4], ['hook5', 0.55]], 0.55)
-  spoken('problem', 'Why feedback gets lost', [['prob1', 0.3], ['prob2', 0.45]], 0.6)
-  spoken('solution', 'Meet NexusAgent', [['sol1', 0.55], ['sol2', 0.5]], 0.45)
-  filmed('talk', 'A real conversation', 'talk')
-  filmed('ticket', 'From complaint to follow-up', 'ticket')
-  filmed('analytics', 'See what customers love', 'analytics')
-  filmed('reports', 'Compare every location', 'reports')
+  function middle() {
+    filmed('analytics', 'See what customers love', 'analytics')
+    filmed('reports', 'Compare every location', 'reports')
 
-  const parts = []
-  const indVoices = []
-  let t = 0
-  for (const item of config.industries) {
-    const length = snap(lines[item.line].duration + 0.4)
-    parts.push({ ...item, at: t, length })
-    indVoices.push({ id: item.line, at: t + 0.2 })
-    t += length
+    const parts = []
+    const indVoices = []
+    let t = 0
+    for (const item of config.industries) {
+      const length = snap(lines[item.line].duration + 0.4)
+      parts.push({ ...item, at: t, length })
+      indVoices.push({ id: item.line, at: t + 0.2 })
+      t += length
+    }
+    indVoices.push({ id: 'ind2', at: t + 0.3 })
+    add('industries', 'One agent, many industries', snap(t + 0.3 + lines.ind2.duration + 0.5), indVoices, { parts, gridAt: t })
+
+    spoken('why', 'Why it is easy to start', [['why1', 0.3], ['why2', 0.35], ['ben1', 0.55], ['ben2', 0.3], ['ben3', 0.3]], 0.5)
   }
-  indVoices.push({ id: 'ind2', at: t + 0.3 })
-  add('industries', 'One agent, many industries', snap(t + 0.3 + lines.ind2.duration + 0.5), indVoices, { parts, gridAt: t })
 
-  spoken('why', 'Why it is easy to start', [['why1', 0.3], ['why2', 0.35], ['ben1', 0.55], ['ben2', 0.3], ['ben3', 0.3]], 0.5)
+  spoken('hook', 'The customer you never hear from', [['hook1', 0.3], ['hook2', 0.55], ['hook3', 0.3], ['hook4', 0.4], ['hook5', 0.55]], 0.55)
+  if (!story) spoken('problem', 'Why feedback gets lost', [['prob1', 0.3], ['prob2', 0.45]], 0.6)
+  spoken('solution', 'Meet NexusAgent', [['sol1', 0.55], ['sol2', 0.5]], 0.45)
+  filmed('talk', 'A real conversation', 'talk', story ? { from: 'customer0', to: 'agent0_2' } : {})
+  filmed('ticket', 'From complaint to follow-up', 'ticket')
+  if (!story) middle()
   spoken('cta', 'Book your free consultation', [['cta1', 0.4], ['cta2', 0.5]], 3.2)
 
   // ── Captions: short phrases, each word with its own time ─────────────────────
@@ -102,27 +111,33 @@ function build(format) {
 
   // ── Sound cues ───────────────────────────────────────────────────────────────
   const cues = []
+  const has = (id) => scenes.some((s) => s.id === id)
   const cue = (at, sound, gain = 1) => cues.push({ at: Number(at.toFixed(3)), sound, gain })
   const at = (scene, line) => { const s = scenes.find((x) => x.id === scene); return s.start + s.voices.find((v) => v.id === line).at }
   for (const s of scenes.slice(1)) cue(s.start - 0.22, 'whoosh', s.id === 'solution' ? 1.2 : 0.8)
   for (const id of ['hook2', 'hook3']) cue(at('hook', id), 'thud', 0.7)
   cue(at('hook', 'hook4'), 'door', 1)
-  cue(at('problem', 'prob1') + 0.05, 'pop', 0.7); cue(at('problem', 'prob1') + 1.75, 'pop', 0.7)
-  cue(at('problem', 'prob2') + 1.2, 'impact', 0.9)
+  if (has('problem')) {
+    cue(at('problem', 'prob1') + 0.05, 'pop', 0.7); cue(at('problem', 'prob1') + 1.75, 'pop', 0.7)
+    cue(at('problem', 'prob2') + 1.2, 'impact', 0.9)
+  }
   cue(scenes.find((s) => s.id === 'solution').start + 0.05, 'impact', 0.8)
   for (const s of scenes.filter((x) => x.clip)) {
     for (const e of clipOf(s.clip).events) {
       const when = s.start + s.lead + e.t
+      if (when < s.start || when > s.start + s.duration) continue
       if (e.type === 'tap') cue(when, 'tap', 1)
       if (e.type === 'click') cue(when, 'click', 1)
       if (e.type === 'highlight') cue(when, 'pop', 0.35)
       if (e.type === 'success') cue(when + 0.05, 'success', 0.8)
     }
   }
-  const ind = scenes.find((s) => s.id === 'industries')
-  for (const p of ind.parts.slice(1)) cue(ind.start + p.at - 0.12, 'swish', 0.7)
-  cue(ind.start + ind.gridAt - 0.1, 'whoosh', 0.7)
-  for (const id of ['why1', 'why2', 'ben1', 'ben2', 'ben3']) cue(at('why', id), 'pop', 0.7)
+  if (has('industries')) {
+    const ind = scenes.find((s) => s.id === 'industries')
+    for (const p of ind.parts.slice(1)) cue(ind.start + p.at - 0.12, 'swish', 0.7)
+    cue(ind.start + ind.gridAt - 0.1, 'whoosh', 0.7)
+    for (const id of ['why1', 'why2', 'ben1', 'ben2', 'ben3']) cue(at('why', id), 'pop', 0.7)
+  }
   cue(at('cta', 'cta2'), 'pop', 0.8); cue(at('cta', 'cta2') + lines.cta2.duration + 0.35, 'click', 1); cue(at('cta', 'cta2') + lines.cta2.duration + 0.4, 'success', 0.9)
 
   return { format, duration: now, scenes, captions, cues, clips: Object.fromEntries(['talk', 'ticket', 'analytics', 'reports', ...config.industries.map((i) => i.tenantId)].map((n) => [n, clipOf(n)])), brand: config.brand, cta: config.cta }
@@ -134,13 +149,15 @@ const stamp = (s, sep = ',') => {
   return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)}${sep}${p(ms % 1000, 3)}`
 }
 
-for (const format of ['wide', 'vertical']) {
-  if (!existsSync(path.join(demo, `output/clips/${format}/demo-retail.json`))) { console.log(`skipping ${format}: record it first`); continue }
-  const timeline = build(format)
+for (const format of ['wide', 'vertical', 'story']) {
+  const story = format === 'story'
+  const recorded = story ? 'vertical' : format
+  if (!existsSync(path.join(demo, `output/clips/${recorded}/demo-retail.json`))) { console.log(`skipping ${format}: record ${recorded} first`); continue }
+  const timeline = build(recorded, story)
   mkdirSync(path.join(demo, 'video/src/generated'), { recursive: true })
   writeFileSync(path.join(demo, `video/src/generated/${format}.json`), JSON.stringify(timeline))
   writeFileSync(path.join(demo, `output/timeline-${format}.json`), JSON.stringify(timeline, null, 1))
-  cpSync(path.join(demo, `output/clips/${format}`), path.join(demo, `video/public/clips/${format}`), { recursive: true })
+  if (!story) cpSync(path.join(demo, `output/clips/${format}`), path.join(demo, `video/public/clips/${format}`), { recursive: true })
   const who = { customer: 'Customer: ', agent: 'Ava: ' }
   let previous = null
   writeFileSync(path.join(demo, `output/captions-${format}.srt`), timeline.captions.map((c, i) => {

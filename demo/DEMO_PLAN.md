@@ -143,6 +143,7 @@ The app does not answer phone calls, so the video does not say it does.
 | Job | File |
 |---|---|
 | Walk through the app and record it at 1920x1080 and 1080x1920 | `record/record.mjs` |
+| Edit it into 16:9, 9:16, 4:5 and a 57-second story, each opening on its cover | `video/`, `build.sh` |
 | Voiceover (Kokoro, runs locally, no credits) | `audio/voiceover.py` |
 | Music, sound effects and mix | `audio/mix.py` |
 | Titles, zooms, cursor, captions, call to action (Remotion) | `video/` |

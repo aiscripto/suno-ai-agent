@@ -15,6 +15,7 @@ Edit [`config/demo.json`](config/demo.json).
 | What the narrator says over the app | `narration` | `./build.sh all` |
 | Which voice, how fast | `voices` | `./build.sh all` |
 | The customer conversation | `conversation` | `./build.sh all` |
+| Cover pictures | `brand/covers/` | `./build.sh edit` |
 | Colours, layouts, captions | `video/src/` | `./build.sh edit` |
 
 `npm run studio` inside `video/` opens the Remotion editor for a live preview.
@@ -45,12 +46,16 @@ cd demo
 ./build.sh edit     # reuse the recordings, redo sound and picture
 ```
 
+Each video opens on its cover from `brand/covers/`, which is also saved as the file's artwork.
+
 Results land in `demo/output/` (not committed):
 
 | File | Use |
 |---|---|
 | `nexusagent-demo-wide.mp4` | 1920x1080: YouTube, LinkedIn, X, website |
 | `nexusagent-demo-vertical.mp4` | 1080x1920: TikTok, Reels, Shorts, Pinterest |
+| `nexusagent-demo-portrait.mp4` | 1080x1350 (4:5): Facebook, Instagram and LinkedIn feeds |
+| `nexusagent-demo-story.mp4` | 1080x1920, 57 seconds: Instagram and Facebook Stories |
 | `captions-*.srt` | Subtitle upload for YouTube and LinkedIn |
 | `scenes-*.txt` | Scene start times for YouTube chapters |
 
