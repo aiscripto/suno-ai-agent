@@ -10,7 +10,7 @@ Edit [`config/demo.json`](config/demo.json).
 
 | You want to change | Edit | Then run |
 |---|---|---|
-| Button, contact line, headline | `cta` | `./build.sh edit` |
+| Button, email, link, headline | `cta` | `./build.sh edit` |
 | What the narrator says over a title scene | `narration` | `audio/voiceover.py <line id>`, then `./build.sh edit` |
 | What the narrator says over the app | `narration` | `./build.sh all` |
 | Which voice, how fast | `voices` | `./build.sh all` |

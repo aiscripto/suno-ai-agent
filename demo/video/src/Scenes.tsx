@@ -380,7 +380,11 @@ export const Cta = ({ scene }: { scene: Scene }) => {
             </svg>
           )}
         </div>
-        <div style={{ fontSize: wide ? 44 : 42, fontWeight: 700, color: '#34436F', opacity: ramp(frame, offer + 0.7, offer + 1.1) }}>{cta.contact}</div>
+        <div style={{ display: 'flex', flexDirection: wide ? 'row' : 'column', alignItems: 'center', gap: wide ? 34 : 22, opacity: ramp(frame, offer + 0.5, offer + 0.9) }}>
+          <div style={{ fontSize: wide ? 48 : 58, fontWeight: 800, letterSpacing: '-0.02em', color: C.blue }}>{cta.email}</div>
+          {wide && <div style={{ width: 4, height: 44, borderRadius: 2, background: '#A9B8E2' }} />}
+          <div style={{ fontSize: wide ? 44 : 42, fontWeight: 700, color: '#34436F' }}>{cta.contact}</div>
+        </div>
       </Center>
     </AbsoluteFill>
   )

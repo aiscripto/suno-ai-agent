@@ -24,5 +24,5 @@ export type Timeline = {
   format: 'wide' | 'vertical'; duration: number; scenes: Scene[]; captions: Caption[]
   clips: Record<string, Clip>
   brand: { company: string; product: string; handle: string }
-  cta: { headline: string; button: string; contact: string }
+  cta: { headline: string; button: string; email: string; contact: string }
 }

@@ -45,7 +45,7 @@ listening, thinking and speaking (ElevenLabs is an optional voice).
 
 ## 2. Scene plan
 
-Total length: **2 minutes 5 seconds**. "Click path" is what `record/record.mjs` does in the real app. Scenes without one are animated titles.
+Total length: **2 minutes 5 seconds**. "Click path" is what `record/record.mjs` does in the real app. Scenes without one are animated titles. The AI Scripto logo stays on screen in every scene.
 
 ### Scene 1: The customer you never hear from (0:00 to 0:09, 9.5 seconds)
 
@@ -104,7 +104,7 @@ Total length: **2 minutes 5 seconds**. "Click path" is what `record/record.mjs` 
 
 ### Scene 10: Book your free consultation (1:53 to 2:05, 11.5 seconds)
 
-- **On screen:** AI Scripto logo, the question, the booking button and the web address.
+- **On screen:** AI Scripto logo, the question, the booking button, support@aiscripto.com and the web address.
 - **Voiceover:** "So, what would your customers tell you? Book your free consultation with AI Scripto. Fifteen minutes is all it takes."
 
 **How it persuades.** The hook opens a question (why did they leave?) before naming any product.
@@ -169,7 +169,7 @@ The app does not answer phone calls, so the video does not say it does.
 > Would a free 15-minute call next week be useful? I'll show you how it would sound with your name and your questions.
 >
 > {your name}
-> AI Scripto · aiscripto.com/contact
+> AI Scripto · support@aiscripto.com · aiscripto.com/contact
 
 ### LinkedIn message
 

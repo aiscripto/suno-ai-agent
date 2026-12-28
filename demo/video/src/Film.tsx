@@ -1,4 +1,4 @@
-import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from 'remotion'
+import { AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion'
 import { Captions } from './Captions'
 import { Cta, Filmed, Hook, Industries, Problem, Solution, Why } from './Scenes'
 import { C, FONT, FPS, TimelineContext } from './theme'
@@ -44,6 +44,10 @@ export const Film = ({ timeline }: { timeline: Timeline }) => {
           </div>
         )}
         {timeline.scenes.slice(1).map((s) => <Sweep key={s.id} at={s.start} />)}
+        {/* Company logo on every scene; the closing slide shows it large instead. */}
+        {scene?.id !== 'cta' && (
+          <Img src={staticFile('brand/aiscripto-logo-on-dark.png')} style={{ position: 'absolute', filter: 'drop-shadow(0 2px 10px rgba(3,8,28,0.7))', ...(wide ? { left: 48, bottom: 34, width: 240 } : { left: 425, top: 58, width: 230 }) }} />
+        )}
         <Captions />
       </AbsoluteFill>
     </TimelineContext.Provider>
