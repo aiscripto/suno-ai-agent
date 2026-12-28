@@ -185,8 +185,8 @@ async function openVoice(name, base, tenantId, theme) {
   const session = await openPage(name)
   const { page, rec } = session
   const shops = await (await page.request.get(`${base}/api/shops`)).json()
-  const shop  = shops.find((s) => s.agentUsername && (base === MAIN || s.tenantId === tenantId))
-  const login = await page.request.post(`${base}/api/agent-auth`, { data: { shopId: shop.id, username: shop.agentUsername, password: PASSWORD } })
+  const shop  = shops.find((s) => base === MAIN ? s.branchCode === 'ATX-01' : s.tenantId === tenantId)
+  const login = await page.request.post(`${base}/api/agent-auth`, { data: { shopId: shop.id, username: `agent-${shop.branchCode.toLowerCase()}`, password: PASSWORD } })
   if (!login.ok()) throw new Error(`Agent login failed (${login.status()}). Is app/stack.sh running?`)
   await page.exposeFunction('__spoke', (text) => {
     const line = voice.sentences.find((s) => norm(s.text) === norm(text))

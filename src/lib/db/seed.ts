@@ -120,7 +120,7 @@ async function seed() {
     await User.findOneAndUpdate(
       { username: a.username },
       {
-        $set: { passwordHash, demoPassword: a.password, shopId: String(shop._id), tenantId: a.tenantId },
+        $set: { passwordHash, shopId: String(shop._id), tenantId: a.tenantId },
         $setOnInsert: { role: 'agent', active: true },
       },
       { upsert: true, new: true, setDefaultsOnInsert: true },
@@ -133,7 +133,7 @@ async function seed() {
   await User.findOneAndUpdate(
     { username: 'admin' },
     {
-      $set:        { passwordHash: adminHash, role: 'admin', active: true, demoPassword: 'admin1234' },
+      $set:        { passwordHash: adminHash, role: 'admin', active: true },
       $setOnInsert: { },
     },
     { upsert: true, new: true, setDefaultsOnInsert: true },

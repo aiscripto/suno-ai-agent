@@ -1,12 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { connectDB, Shop } from '@/lib/db/client'
+import { canAccessShop, getDashboardSession, unauthorized } from '@/lib/auth/dashboard-access'
 
 // ── PATCH /api/shops/[id] — update editable shop fields ──────────────────────
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const session = await getDashboardSession(req)
+  if (!session) return unauthorized()
+
   const { id } = await params
+  if (!canAccessShop(session, id)) return NextResponse.json({ error: 'Shop not found' }, { status: 404 })
 
   try {
     const body = await req.json() as {
