@@ -1,0 +1,10 @@
+[
+  { "id": "demo-restaurant", "agentType": "complaints", "agentName": "Ava", "companyName": "Copper Fern Kitchen",
+    "greeting": "Hi, I'm Ava. How was your visit today?" },
+  { "id": "demo-hotel", "agentType": "reviews", "agentName": "Grace", "companyName": "Bluestem Suites",
+    "greeting": "Hi, I'm Grace. How is your stay so far?" },
+  { "id": "demo-auto", "agentType": "reviews", "agentName": "Riley", "companyName": "Redline Ridge Auto Care",
+    "greeting": "Hi, I'm Riley. How did your service go today?" },
+  { "id": "demo-retail", "agentType": "reviews", "agentName": "Ella", "companyName": "Willow & Wren Home",
+    "greeting": "Hi, I'm Ella. Did you find everything you came for?" }
+]

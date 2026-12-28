@@ -1,0 +1,217 @@
+{
+  "brand": {
+    "company": "AI Scripto",
+    "product": "NexusAgent",
+    "handle": "@aiscripto"
+  },
+  "cta": {
+    "headline": "What would your customers tell you?",
+    "button": "Book a free 15-minute consultation",
+    "contact": "aiscripto.com/contact"
+  },
+  "voices": {
+    "narrator": {
+      "voice": "af_heart",
+      "speed": 0.96
+    },
+    "customer": {
+      "voice": "am_michael",
+      "speed": 1.02
+    },
+    "agent": {
+      "voice": "af_bella",
+      "speed": 1.0
+    }
+  },
+  "narration": [
+    {
+      "id": "hook1",
+      "text": "A customer just walked out, unhappy."
+    },
+    {
+      "id": "hook2",
+      "text": "They didn't complain."
+    },
+    {
+      "id": "hook3",
+      "text": "They didn't call."
+    },
+    {
+      "id": "hook4",
+      "text": "They just won't be back."
+    },
+    {
+      "id": "hook5",
+      "text": "And you'll never know why."
+    },
+    {
+      "id": "prob1",
+      "text": "Comment cards sit empty. Survey emails get ignored."
+    },
+    {
+      "id": "prob2",
+      "text": "And by the time the bad review goes public, it's too late."
+    },
+    {
+      "id": "sol1",
+      "text": "Meet NexusAgent, from AI Scripto.",
+      "say": "Meet Nexus Agent, from A.I. Scripto."
+    },
+    {
+      "id": "sol2",
+      "text": "An AI voice agent at your front counter. Customers just talk, and you find out exactly what to fix.",
+      "say": "An A.I. voice agent at your front counter. Customers just talk, and you find out exactly what to fix."
+    },
+    {
+      "id": "talk1",
+      "text": "Watch. One tap, and the customer speaks."
+    },
+    {
+      "id": "talk2",
+      "text": "No forms. No typing. Done in under a minute."
+    },
+    {
+      "id": "dash1",
+      "text": "Seconds later, it's on the manager's screen."
+    },
+    {
+      "id": "dash2",
+      "text": "What went wrong, who to call, and a deadline to make it right."
+    },
+    {
+      "id": "dash3",
+      "text": "One click, and your team owns the follow-up."
+    },
+    {
+      "id": "ana1",
+      "text": "And every conversation adds up."
+    },
+    {
+      "id": "ana2",
+      "text": "See what customers love, and what keeps going wrong."
+    },
+    {
+      "id": "rep1",
+      "text": "Compare every location. Spot the pattern."
+    },
+    {
+      "id": "rep2",
+      "text": "And fix small problems, before they cost you customers."
+    },
+    {
+      "id": "ind_restaurant",
+      "text": "Restaurants can save a bad night."
+    },
+    {
+      "id": "ind_hotel",
+      "text": "Hotels can fix the room before checkout."
+    },
+    {
+      "id": "ind_auto",
+      "text": "Auto shops hear how the service really went."
+    },
+    {
+      "id": "ind_retail",
+      "text": "Retailers learn what shoppers couldn't find."
+    },
+    {
+      "id": "ind2",
+      "text": "Same agent. Your brand, your questions, your voice."
+    },
+    {
+      "id": "why1",
+      "text": "No app to download. No forms to fill."
+    },
+    {
+      "id": "why2",
+      "text": "It runs in the browser, on a tablet you already have."
+    },
+    {
+      "id": "ben1",
+      "text": "Hear more customers."
+    },
+    {
+      "id": "ben2",
+      "text": "Win back unhappy ones."
+    },
+    {
+      "id": "ben3",
+      "text": "And always know what to fix first."
+    },
+    {
+      "id": "cta1",
+      "text": "So, what would your customers tell you?"
+    },
+    {
+      "id": "cta2",
+      "text": "Book your free consultation with AI Scripto. It takes just fifteen minutes.",
+      "say": "Book your free consultation, with A.I. Scripto. It takes just, fifteen minutes."
+    }
+  ],
+  "conversation": {
+    "greeting": "Hi, I'm Ava. How was your visit today?",
+    "turns": [
+      {
+        "customer": "Honestly, not great. We waited forty minutes for a table, and then the food came out cold.",
+        "agent": "I'm so sorry. That's not the evening you came here for. Can I get your name and number, so our manager can make it right?"
+      },
+      {
+        "customer": "Sure. It's Michael Carter. Five one two, five five five, zero one four two.",
+        "transcript": "Sure. It's Michael Carter. 512-555-0142.",
+        "agent": "Thank you, Michael. Our manager will call you personally."
+      }
+    ],
+    "review": {
+      "sentiment": "complaint",
+      "category": "service",
+      "subcategory": "long wait, cold food",
+      "rating": 1,
+      "items": [
+        "dinner table wait",
+        "entrees"
+      ]
+    },
+    "lead": {
+      "name": "Michael Carter",
+      "phone": "(512) 555-0142"
+    },
+    "summary": {
+      "summary": "Michael waited 40 minutes for a table, and the food arrived cold. He would like a call from the manager.",
+      "keyPoints": [
+        "Waited 40 minutes for a table",
+        "Food was served cold",
+        "Open to a call back from the manager"
+      ]
+    }
+  },
+  "industries": [
+    {
+      "tenantId": "demo-restaurant",
+      "label": "Restaurants",
+      "theme": "ember",
+      "db": "main",
+      "line": "ind_restaurant"
+    },
+    {
+      "tenantId": "demo-hotel",
+      "label": "Hotels",
+      "theme": "nexus",
+      "db": "industries",
+      "line": "ind_hotel"
+    },
+    {
+      "tenantId": "demo-auto",
+      "label": "Auto service",
+      "theme": "emerald",
+      "db": "industries",
+      "line": "ind_auto"
+    },
+    {
+      "tenantId": "demo-retail",
+      "label": "Retail",
+      "theme": "daylight",
+      "db": "industries",
+      "line": "ind_retail"
+    }
+  ]
+}

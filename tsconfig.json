@@ -38,6 +38,7 @@
     "node_modules",
     "src/cli",
     "src/shared",
-    "prisma"
+    "prisma",
+    "demo"
   ]
 }
